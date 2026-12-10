@@ -1,0 +1,21 @@
+# Dataset (downloaded separately)
+dataset/
+
+# Generated data: rebuilt by the scripts, except the fixed split
+data/*
+!data/splits.csv
+
+# Training outputs and weights (incl. pretrained ones Ultralytics downloads)
+runs/
+*.pt
+*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
