@@ -3,6 +3,7 @@ dataset/
 
 # Generated data: rebuilt by the scripts, except the fixed split
 data/*
+!data/bad_frames.json
 !data/splits.csv
 
 # Training outputs and weights (incl. pretrained ones Ultralytics downloads)

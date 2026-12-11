@@ -143,13 +143,13 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--dataset_dir", type=Path, required=True,
                    help="Dataset root directory.")
-    p.add_argument("--bad", type=Path, default=Path("bad_frames.json"),
+    p.add_argument("--bad", type=Path, default=Path("data/bad_frames.json"),
                    help="Path to the JSON-file containing paths to JPG-images "
                         "for which no 16-bit TIFF-image exist.")
     p.add_argument("--cls_label", type=str, required=True,
                    help="Class label in coco.json.")
     p.add_argument("--out", type=Path, required=True,
-                   help="Output path to saving CSV tables.")
+                   help="Output path for saving CSV tables.")
     args = p.parse_args()
 
     form_csv(args.dataset_dir, args.bad, args.cls_label, args.out)

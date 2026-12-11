@@ -9,10 +9,11 @@ What does it do:
       16 bit (significant 14 bit) or 8 bit (JPG copy);
     - Calculates maximum amplitude in the raw TIFF-images (expected to
       be < 16384);
-    - Saves the list of frames lacking valid raw to `bad_frames.json`.
+    - Saves the list of frames lacking valid raw TIFF to
+      `OUT/bad_frames.json`.
 
 Launch:
-    python check_flir.py --dataset_dir dataset/FLIR_ADAS_v2/
+    python check_flir.py --dataset_dir dataset/FLIR_ADAS_v2/ --out data/
 """
 import argparse
 import json
@@ -42,7 +43,7 @@ def video_id(image: dict) -> str:
     return image.get("extra_info").get("video_id")
 
 
-def check_flir_dataset(dataset_dir: Path) -> None:
+def check_flir_dataset(dataset_dir: Path, output_dir: Path) -> None:
     """Verify that the dataset "FLIR ADAS v2" contains a corresponding
     16-bit TIFF-image for each 8-bit JPG-image (only thermal subset).
     """
@@ -97,9 +98,15 @@ def check_flir_dataset(dataset_dir: Path) -> None:
             for vid, n in bad_videos.most_common():
                 print(f"\t{vid}: {n}")
 
-    with open("bad_frames.json", "w", encoding="utf-8") as f:
+    # Create a folder for saving JSON of bad frames
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with open(output_dir / "bad_frames.json", "w", encoding="utf-8") as f:
         json.dump(bad_frames, f, ensure_ascii=False, indent=2)
-    print("\nThe list of problematic frames has been saved to bad_frames.json")
+
+    print(
+        "\nThe list of problematic frames has been saved "
+        f"to '{output_dir / "bad_frames.json"}'."
+    )
 
 
 def main() -> None:
@@ -107,9 +114,12 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--dataset_dir", type=Path, required=True,
                    help="Dataset root directory.")
+    p.add_argument("--out", type=Path, required=True,
+                   help="Output path for saving JSON-file with "
+                        "lists of bad frames.")
     args = p.parse_args()
 
-    check_flir_dataset(args.dataset_dir)
+    check_flir_dataset(args.dataset_dir, args.out)
 
 
 if __name__ == "__main__":
