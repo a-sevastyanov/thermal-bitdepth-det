@@ -14,7 +14,7 @@ What it does:
         bboxes_per_frame.png  - distribution of boxes per frame.
 
 Launch:
-    python analyze_stats.py --stats_dir data/person/stats/experiment \
+    python scripts/analyze_stats.py --stats_dir data/person/stats/experiment \
         --out data/person/plots/experiment
 """
 import argparse

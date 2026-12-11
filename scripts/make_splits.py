@@ -23,7 +23,7 @@ What it does:
       split and `flir_split` added right after it.
 
 Launch:
-    python make_splits.py --data_dir data --classes person car \
+    python scripts/make_splits.py --data_dir data --classes person car \
         --val_frac 0.2 --seed 4627
 """
 import argparse

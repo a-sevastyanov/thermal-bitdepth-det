@@ -1,6 +1,6 @@
 """
-Build per-frame and per-box statistics tables for one class of FLIR ADAS v2
-(thermal subset).
+Build per-frame and per-box statistics tables for one class of
+FLIR ADAS v2 (thermal subset).
 
 What it does:
     - reads `coco.json` of the three thermal splits (train, val, test);
@@ -36,7 +36,7 @@ Boxes are taken as annotated (no clipping); a box outside the frame
 raises AssertionError.
 
 Launch:
-    python prepare_stats.py --dataset_dir dataset/FLIR_ADAS_v2/ \
+    python scripts/prepare_stats.py --dataset_dir dataset/FLIR_ADAS_v2/ \
         --cls_label person --out data/person/stats/original
 """
 import argparse

@@ -13,7 +13,8 @@ What does it do:
       `OUT/bad_frames.json`.
 
 Launch:
-    python check_flir.py --dataset_dir dataset/FLIR_ADAS_v2/ --out data/
+    python scripts/check_flir.py --dataset_dir dataset/FLIR_ADAS_v2/ \
+        --out data/
 """
 import argparse
 import json
